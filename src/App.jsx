@@ -11,6 +11,8 @@ import withLogger from "./withLogger";
 import Timer from './Timer';
 import ThemeProvider from './ThemeProvider';
 import ThemeButton from './ThemeButton';
+import { BrowserRouter as Router, Route, Routes, Link } from "react-router-dom";
+import User from './User';
 // import PropTypes from "prop-types";
 
 function App() {
@@ -23,6 +25,21 @@ const ThemedMessage = withThemeSwitch(Message);
   return (
    
     <>
+    <div>
+      <Router>
+        <nav>
+         
+          {/* <Link to="/contact">Contact</Link> |{" "} */}
+          <Link to="/user/101">User 101</Link> |{" "}
+          <Link to="/user/102">User 102</Link>
+        </nav>
+        <Routes>
+         
+          {/* <Route path="/contact" element={<Contact />} /> */}
+          <Route path="/user/:id" element={<User />} />
+        </Routes>
+      </Router>
+</div>
     <div>
       <Timer/>
       <ThemeProvider>
